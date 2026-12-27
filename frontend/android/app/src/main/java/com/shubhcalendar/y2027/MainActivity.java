@@ -1,9 +1,11 @@
 package com.shubhcalendar.y2027;
 
 import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewParent;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.SystemBarStyle;
 import androidx.core.graphics.Insets;
@@ -15,30 +17,41 @@ import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
 
+    private static final int CRIMSON = Color.parseColor("#C81E1E");
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         EdgeToEdge.enable(
             this,
-            SystemBarStyle.dark(Color.parseColor("#C81E1E")),
+            SystemBarStyle.dark(CRIMSON),
             SystemBarStyle.light(Color.WHITE, Color.WHITE)
         );
         super.onCreate(savedInstanceState);
 
-        // Top area (behind status bar / punch-hole camera) = seamless crimson red
-        getWindow().getDecorView().setBackgroundColor(Color.parseColor("#C81E1E"));
+        // Make window & decorView solid crimson so NO white strip ever appears above the header
+        getWindow().setBackgroundDrawable(new ColorDrawable(CRIMSON));
+        View decor = getWindow().getDecorView();
+        decor.setBackgroundColor(CRIMSON);
 
-        WindowInsetsControllerCompat controller =
-            WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(getWindow(), decor);
         if (controller != null) {
-            controller.setAppearanceLightStatusBars(false);     // white clock/battery icons
-            controller.setAppearanceLightNavigationBars(true);  // dark gesture bar icon
+            controller.setAppearanceLightStatusBars(false);    // crisp white clock/battery icons on red
+            controller.setAppearanceLightNavigationBars(true); // crisp dark gesture bar on white
         }
 
-        // Push content BELOW top status bar (topMargin reveals red decorView)
-        // and pad ABOVE bottom gesture bar (paddingBottom reveals white content background)
         View content = findViewById(android.R.id.content);
         if (content != null) {
+            // Paint every ancestor container above android.R.id.content solid crimson too!
+            ViewParent p = content.getParent();
+            while (p instanceof View) {
+                ((View) p).setBackgroundColor(CRIMSON);
+                p = p.getParent();
+            }
+
+            // android.R.id.content itself is white so the bottom gesture bar area is clean white,
+            // while topMargin reveals the crimson ancestor cleanly behind the status bar / notch.
             content.setBackgroundColor(Color.WHITE);
+
             ViewCompat.setOnApplyWindowInsetsListener(content, (view, windowInsets) -> {
                 Insets bars = windowInsets.getInsets(
                     WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()

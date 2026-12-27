@@ -1,7 +1,8 @@
-import { Bell, CalendarDays, Flame, Settings } from 'lucide-react';
+import { Bell, CalendarDays, Flame, Home, Settings } from 'lucide-react';
 
 export default function BottomNav({ activeTab, upcomingCount, t, onChangeTab }) {
   const tabs = [
+    { id: 'home', label: t.nav.home, icon: Home },
     { id: 'calendar', label: t.nav.calendar, icon: CalendarDays },
     { id: 'festivals', label: t.nav.festivals, icon: Flame },
     { id: 'events', label: t.nav.events, icon: Bell, badge: upcomingCount },
@@ -13,11 +14,11 @@ export default function BottomNav({ activeTab, upcomingCount, t, onChangeTab }) 
       className="fixed bottom-0 left-0 right-0 z-30 shadow-lg"
       style={{
         background: 'var(--app-nav-bg)',
-        borderTop: '1px solid var(--app-border)',
+        borderTop: '1.5px solid var(--app-border)',
         paddingBottom: 'env(safe-area-inset-bottom, 0px)',
       }}
     >
-      <div className="max-w-5xl mx-auto grid grid-cols-4">
+      <div className="max-w-6xl mx-auto grid grid-cols-5">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const active = activeTab === tab.id;
@@ -25,13 +26,13 @@ export default function BottomNav({ activeTab, upcomingCount, t, onChangeTab }) 
             <button
               key={tab.id}
               onClick={() => onChangeTab(tab.id)}
-              className="py-2.5 flex flex-col items-center justify-center gap-1 relative transition"
+              className="py-2 flex flex-col items-center justify-center gap-0.5 relative transition"
               style={{ color: active ? 'var(--app-accent)' : 'var(--app-muted)' }}
             >
               {active && (
                 <span
-                  className="absolute top-0 w-10 h-0.5 rounded-full"
-                  style={{ background: 'var(--app-gold)' }}
+                  className="absolute top-0 w-9 h-0.5 rounded-full"
+                  style={{ background: 'var(--app-accent)' }}
                 />
               )}
               <div className="relative">
@@ -45,7 +46,7 @@ export default function BottomNav({ activeTab, upcomingCount, t, onChangeTab }) 
                   </span>
                 )}
               </div>
-              <span className="text-[11px] font-bold leading-none">{tab.label}</span>
+              <span className="text-[10.5px] font-bold leading-none">{tab.label}</span>
             </button>
           );
         })}

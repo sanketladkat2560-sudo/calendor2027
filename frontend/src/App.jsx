@@ -17,6 +17,7 @@ import { translations } from './i18n/translations';
 import CalendarPage from './pages/CalendarPage';
 import EventsPage from './pages/EventsPage';
 import FestivalsPage from './pages/FestivalsPage';
+import HomePage from './pages/HomePage';
 import SettingsPage from './pages/SettingsPage';
 import { getFestivalText, getTodayIn2027, parseISODate } from './utils/dateUtils';
 import {
@@ -44,7 +45,7 @@ const DEFAULT_SETTINGS = {
 };
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('calendar');
+  const [activeTab, setActiveTab] = useState('home');
   const [monthIndex, setMonthIndex] = useState(0); // 0 = Jan 2027
   const [selectedDate, setSelectedDate] = useState(getTodayIn2027());
   const [festivals, setFestivals] = useState([]);
@@ -257,11 +258,29 @@ export default function App() {
         onChangeLang={handleChangeLang}
         onToggleTheme={handleToggleTheme}
         onOpenSearch={() => handleChangeTab('festivals')}
-        onGoHome={() => handleChangeTab('calendar')}
+        onGoHome={() => handleChangeTab('home')}
       />
 
       {/* Main Content */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-2 sm:px-5 py-3 pb-24">
+        {activeTab === 'home' && (
+          <HomePage
+            festivals={festivals}
+            events={events}
+            lang={settings.language}
+            t={t}
+            onOpenCalendar={() => handleChangeTab('calendar')}
+            onOpenMonth={(mIdx) => {
+              setMonthIndex(mIdx);
+              handleChangeTab('calendar');
+            }}
+            onOpenFestivals={() => handleChangeTab('festivals')}
+            onOpenEvents={() => handleChangeTab('events')}
+            onAddEvent={handleOpenAddEvent}
+            onSelectFestival={(f) => setSelectedFestival(f)}
+          />
+        )}
+
         {activeTab === 'calendar' && (
           <CalendarPage
             monthIndex={monthIndex}

@@ -23,13 +23,15 @@ export default function Header({
       <div className="app-header-gradient px-2.5 sm:px-4 py-2">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-1.5 sm:gap-2">
           <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-            <button
-              onClick={onGoHome}
-              aria-label="Home"
-              className="w-7 h-7 sm:w-8 sm:h-8 rounded flex items-center justify-center hover:bg-white/15 shrink-0"
-            >
-              <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={2.2} />
-            </button>
+            {activeTab !== 'home' && (
+              <button
+                onClick={onGoHome}
+                aria-label="Home"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded flex items-center justify-center hover:bg-white/15 shrink-0"
+              >
+                <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={2.2} />
+              </button>
+            )}
             <h1 className="text-[13.5px] sm:text-lg font-bold tracking-tight sm:tracking-normal truncate">
               {t.appTitle} {t.appYear}
             </h1>
