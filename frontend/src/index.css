@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --app-bg: #FDECEC;
+  --app-surface: #FFFFFF;
+  --app-surface-2: #FCE2E2;
+  --app-header: #C81E1E;
+  --app-header-dark: #A61B1B;
+  --app-header-text: #FFFFFF;
+  --app-frame: #C81E1E;
+  --app-grid-line: #DC3535;
+  --app-text: #111827;
+  --app-muted: #5B3E3E;
+  --app-border: #E89A9A;
+  --app-accent: #C81E1E;
+  --app-accent-soft: #FEE2E2;
+  --app-sunday: #B91C1C;
+  --app-selected-bg: #C81E1E;
+  --app-selected-text: #FFFFFF;
+  --app-nav-bg: #FFFFFF;
+  --app-holiday-green: #119822;
+  --app-cell-grad: linear-gradient(180deg, #FDD4D4 0%, #FFF5F5 36%, #FFFBFB 68%, #FDD8D8 100%);
+  --app-cell-empty: linear-gradient(180deg, #FBC2C2 0%, #FDD9D9 100%);
+  --app-cell-holiday: linear-gradient(180deg, #FECACA 0%, #FFF1F1 45%, #FCA5A5 100%);
+  --app-cell-purnima: linear-gradient(180deg, #FDE68A 0%, #FFFBEB 48%, #FEF3C7 100%);
+  --app-cell-amavasya: linear-gradient(180deg, #CBD5E1 0%, #F1F5F9 48%, #DCE4EE 100%);
+  --app-cell-paksha: #991B1B;
+  --app-cell-tithi: #4C1D1D;
+  --app-cell-micro: #B91C1C;
+  --app-shadow: 0 2px 10px rgba(200, 30, 30, 0.14);
+}
+
+.dark {
+  --app-bg: #1A0B0D;
+  --app-surface: #261114;
+  --app-surface-2: #36181D;
+  --app-header: #8F1717;
+  --app-header-dark: #731212;
+  --app-header-text: #FFF5F5;
+  --app-frame: #C81E1E;
+  --app-grid-line: #992222;
+  --app-text: #F8F1F1;
+  --app-muted: #CFAFAF;
+  --app-border: #6E2326;
+  --app-accent: #F87171;
+  --app-accent-soft: #3D1A1F;
+  --app-sunday: #FCA5A5;
+  --app-selected-bg: #C81E1E;
+  --app-selected-text: #FFFFFF;
+  --app-nav-bg: #1F0D10;
+  --app-holiday-green: #15803D;
+  --app-cell-grad: linear-gradient(180deg, #3D171C 0%, #261013 48%, #38151A 100%);
+  --app-cell-empty: linear-gradient(180deg, #2B1014 0%, #341318 100%);
+  --app-cell-holiday: linear-gradient(180deg, #571C22 0%, #3B1217 48%, #5E1E25 100%);
+  --app-cell-purnima: linear-gradient(180deg, #422F12 0%, #2E210C 48%, #473415 100%);
+  --app-cell-amavasya: linear-gradient(180deg, #272227 0%, #171418 48%, #2E282E 100%);
+  --app-cell-paksha: #FCA5A5;
+  --app-cell-tithi: #E5D4D4;
+  --app-cell-micro: #FECACA;
+  --app-shadow: 0 4px 16px rgba(0, 0, 0, 0.48);
+}
+
+html,
+body {
+  background-color: var(--app-bg);
+  color: var(--app-text);
+  font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-deva-banner {
+  font-family: 'Rozha One', 'Tiro Devanagari Marathi', 'Noto Sans Devanagari', Georgia, serif;
+}
+
+.font-deva-serif {
+  font-family: 'Tiro Devanagari Marathi', 'Rozha One', 'Noto Sans Devanagari', Georgia, serif;
+}
+
+.app-card {
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow);
+}
+
+.app-header-gradient {
+  background: var(--app-header);
+  color: var(--app-header-text);
+}
+
+/* Crisp Authentic Outer Printed Blue Border */
+.dinadarshika-frame {
+  border: 3px solid var(--app-frame);
+  background: var(--app-surface);
+  padding: 5px;
+}
+
+.poster-banner {
+  background-color: #6B1414;
+  border: 1.5px solid #B45309;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Double-bordered colored ribbon pills (matches authentic photo) */
+.ribbon-pill {
+  border-radius: 5px;
+  padding: 2px;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+.ribbon-pill-inner {
+  width: 100%;
+  border-radius: 3px;
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-weight: 700;
+  padding: 3px 8px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.2s ease-out;
+}

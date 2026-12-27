@@ -1,0 +1,11 @@
+{
+  "appId": "com.shubhcalendar.y2027",
+  "appName": "Shubh Calendar 2027",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Shubh Calendar 2027",
+  "short_name": "Calendar 2027",
+  "description": "Traditional Indian multi-religion festival calendar in English, Hindi & Marathi with Business and Personal reminders.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FDECEC",
+  "theme_color": "#C81E1E",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
