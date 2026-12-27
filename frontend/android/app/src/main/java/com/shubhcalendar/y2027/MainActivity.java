@@ -2,8 +2,11 @@ package com.shubhcalendar.y2027;
 
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
+import android.view.Window;
+import android.webkit.WebView;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.SystemBarStyle;
 import androidx.core.graphics.Insets;
@@ -19,6 +22,8 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Guarantee ZERO native ActionBar / Title bar on any Android version or OEM
+        supportRequestWindowFeature(Window.FEATURE_NO_TITLE);
         EdgeToEdge.enable(
             this,
             SystemBarStyle.dark(CRIMSON),
@@ -26,19 +31,35 @@ public class MainActivity extends BridgeActivity {
         );
         super.onCreate(savedInstanceState);
 
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().hide();
+        }
+        if (getActionBar() != null) {
+            getActionBar().hide();
+        }
+
         View decor = getWindow().getDecorView();
         getWindow().setBackgroundDrawable(new ColorDrawable(CRIMSON));
         decor.setBackgroundColor(CRIMSON);
 
+        // Prevent OEM auto-dark mode from turning our red/white UI black
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            decor.setForceDarkAllowed(false);
+            if (getBridge() != null) {
+                WebView wv = getBridge().getWebView();
+                if (wv != null) {
+                    wv.setForceDarkAllowed(false);
+                }
+            }
+        }
+
         WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(getWindow(), decor);
         if (controller != null) {
             controller.setAppearanceLightStatusBars(false);    // white clock/battery icons on red
-            controller.setAppearanceLightNavigationBars(true); // dark gesture bar on white
+            controller.setAppearanceLightNavigationBars(true); // dark gesture pill on white
         }
 
-        // SINGLE clean inset handler (Capacitor SystemBars insetsHandling is disabled in capacitor.config.json):
-        // - Top / left / right padding on decorView reveals solid CRIMSON right behind the status bar (ZERO white gap!)
-        // - Bottom padding on android.R.id.content keeps the gesture bar area seamless WHITE
+        // Single clean inset handler (Capacitor SystemBars plugin disabled in capacitor.config.json)
         View content = findViewById(android.R.id.content);
         if (content != null) {
             content.setBackgroundColor(Color.WHITE);
