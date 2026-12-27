@@ -5,7 +5,6 @@ import {
   fetchEvents,
   fetchFestivals,
   loadSettings,
-  resetDemoEvents,
   saveSettings,
   updateEvent,
 } from './api';
@@ -237,12 +236,6 @@ export default function App() {
     });
   };
 
-  const handleResetDemo = async () => {
-    if (!window.confirm(t.settingsPage.resetConfirm)) return;
-    const restored = await resetDemoEvents();
-    setEvents(restored);
-  };
-
   const handleToday = () => {
     const today = getTodayIn2027();
     setSelectedDate(today);
@@ -318,7 +311,6 @@ export default function App() {
             onToggleReligion={handleToggleReligion}
             onEnableNotifications={handleEnableNotifications}
             onTestReminder={handleTestReminder}
-            onResetDemo={handleResetDemo}
           />
         )}
       </main>

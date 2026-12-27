@@ -1,4 +1,4 @@
-import { FESTIVALS_2027, SAMPLE_EVENTS } from './data/festivals2027';
+import { FESTIVALS_2027 } from './data/festivals2027';
 
 // =========================================================================
 // API Adapter Layer (Auto-detects PC SQLite Backend vs Standalone Android APK)
@@ -45,12 +45,19 @@ function loadLocalEvents() {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.events);
     if (!raw) {
-      localStorage.setItem(STORAGE_KEYS.events, JSON.stringify(SAMPLE_EVENTS));
-      return [...SAMPLE_EVENTS];
+      localStorage.setItem(STORAGE_KEYS.events, JSON.stringify([]));
+      return [];
     }
-    return JSON.parse(raw);
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    // Clean up any legacy demo events (evt-sample-*) from earlier builds
+    const cleaned = parsed.filter((e) => !String(e?.id || '').startsWith('evt-sample-'));
+    if (cleaned.length !== parsed.length) {
+      localStorage.setItem(STORAGE_KEYS.events, JSON.stringify(cleaned));
+    }
+    return cleaned;
   } catch {
-    return [...SAMPLE_EVENTS];
+    return [];
   }
 }
 
@@ -159,12 +166,6 @@ export async function deleteEvent(id) {
   const events = loadLocalEvents().filter((e) => String(e.id) !== String(id));
   saveLocalEvents(events);
   return { deleted: true, id };
-}
-
-export async function resetDemoEvents() {
-  if (USE_BACKEND) return fetchEvents();
-  saveLocalEvents(SAMPLE_EVENTS);
-  return [...SAMPLE_EVENTS];
 }
 
 export async function loadSettings() {

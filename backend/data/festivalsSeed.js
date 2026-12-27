@@ -572,42 +572,5 @@ export const FESTIVALS_2027 = [
   },
 ];
 
-// Friendly starter sample events so beginners immediately see Business & Personal markers
-export const SAMPLE_EVENTS = [
-  {
-    id: 'evt-sample-1',
-    title: 'GST & Invoice Review',
-    category: 'business',
-    date: '2027-01-26',
-    time: '11:00',
-    notes: 'Check monthly sales summary and pending customer payments.',
-    reminder_minutes: 15,
-    repeat: 'monthly',
-    is_completed: false,
-    reminder_sent: false,
-  },
-  {
-    id: 'evt-sample-2',
-    title: 'Family Sankranti Dinner',
-    category: 'personal',
-    date: '2027-01-15',
-    time: '19:30',
-    notes: 'Til-gul sweets and dinner with relatives.',
-    reminder_minutes: 60,
-    repeat: 'none',
-    is_completed: false,
-    reminder_sent: false,
-  },
-  {
-    id: 'evt-sample-3',
-    title: 'Annual Business Goal Planning',
-    category: 'business',
-    date: '2027-01-01',
-    time: '10:00',
-    notes: 'Plan Q1–Q4 targets and marketing calendar.',
-    reminder_minutes: 15,
-    repeat: 'yearly',
-    is_completed: false,
-    reminder_sent: false,
-  },
-];
+// No pre-filled demo events — users start with a clean empty calendar
+export const SAMPLE_EVENTS = [];

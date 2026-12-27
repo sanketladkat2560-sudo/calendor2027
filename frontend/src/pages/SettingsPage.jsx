@@ -1,4 +1,4 @@
-import { Bell, Database, Globe, Moon, RotateCcw, Smartphone, Sun, Volume2 } from 'lucide-react';
+import { Bell, Database, Globe, Moon, Smartphone, Sun, Volume2 } from 'lucide-react';
 import { USE_BACKEND } from '../api';
 import { RELIGION_META } from '../i18n/translations';
 
@@ -14,7 +14,6 @@ export default function SettingsPage({
   onToggleReligion,
   onEnableNotifications,
   onTestReminder,
-  onResetDemo,
 }) {
   return (
     <div className="space-y-4">
@@ -200,20 +199,6 @@ export default function SettingsPage({
         <p className="text-xs" style={{ color: 'var(--app-muted)' }}>
           {USE_BACKEND ? t.settingsPage.backendModeMsg : t.settingsPage.localModeMsg}
         </p>
-        {!USE_BACKEND && (
-          <button
-            onClick={onResetDemo}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold"
-            style={{
-              background: 'var(--app-surface-2)',
-              color: 'var(--app-text)',
-              border: '1px solid var(--app-border)',
-            }}
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            {t.settingsPage.resetDemo}
-          </button>
-        )}
       </div>
     </div>
   );
