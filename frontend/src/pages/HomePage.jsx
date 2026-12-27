@@ -96,7 +96,7 @@ export default function HomePage({
               }}
             >
               <span className="text-[10px] font-bold uppercase opacity-90 leading-none">
-                {t.months[monthIndex].slice(0, 4)}
+                {t.months[monthIndex].slice(0, 3)}
               </span>
               <span className="font-deva-serif text-3xl font-bold leading-tight">
                 {toLocalDigits(day, lang)}
@@ -108,7 +108,7 @@ export default function HomePage({
                 {t.homePage.todayPanchang}
               </div>
               <div className="font-deva-serif text-base sm:text-lg font-bold leading-snug truncate">
-                {formatReadableDate(todayIso, t)}
+                {toLocalDigits(formatReadableDate(todayIso, t), lang)}
               </div>
               <div className="text-xs font-semibold truncate" style={{ color: 'var(--app-cell-paksha)' }}>
                 {tithi.paksha} • {tithi.tithiName} • {tithi.nakshatra}

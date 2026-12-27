@@ -4,8 +4,6 @@ import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.SystemBarStyle;
 import androidx.core.graphics.Insets;
@@ -28,46 +26,39 @@ public class MainActivity extends BridgeActivity {
         );
         super.onCreate(savedInstanceState);
 
-        // Make window & decorView solid crimson so NO white strip ever appears above the header
-        getWindow().setBackgroundDrawable(new ColorDrawable(CRIMSON));
         View decor = getWindow().getDecorView();
+        getWindow().setBackgroundDrawable(new ColorDrawable(CRIMSON));
         decor.setBackgroundColor(CRIMSON);
 
         WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(getWindow(), decor);
         if (controller != null) {
-            controller.setAppearanceLightStatusBars(false);    // crisp white clock/battery icons on red
-            controller.setAppearanceLightNavigationBars(true); // crisp dark gesture bar on white
+            controller.setAppearanceLightStatusBars(false);    // white clock/battery icons on red
+            controller.setAppearanceLightNavigationBars(true); // dark gesture bar on white
         }
 
+        // SINGLE clean inset handler (Capacitor SystemBars insetsHandling is disabled in capacitor.config.json):
+        // - Top / left / right padding on decorView reveals solid CRIMSON right behind the status bar (ZERO white gap!)
+        // - Bottom padding on android.R.id.content keeps the gesture bar area seamless WHITE
         View content = findViewById(android.R.id.content);
         if (content != null) {
-            // Paint every ancestor container above android.R.id.content solid crimson too!
-            ViewParent p = content.getParent();
-            while (p instanceof View) {
-                ((View) p).setBackgroundColor(CRIMSON);
-                p = p.getParent();
-            }
-
-            // android.R.id.content itself is white so the bottom gesture bar area is clean white,
-            // while topMargin reveals the crimson ancestor cleanly behind the status bar / notch.
             content.setBackgroundColor(Color.WHITE);
-
-            ViewCompat.setOnApplyWindowInsetsListener(content, (view, windowInsets) -> {
-                Insets bars = windowInsets.getInsets(
-                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()
-                );
-                ViewGroup.LayoutParams lp = view.getLayoutParams();
-                if (lp instanceof ViewGroup.MarginLayoutParams) {
-                    ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) lp;
-                    mlp.topMargin = bars.top;
-                    mlp.leftMargin = bars.left;
-                    mlp.rightMargin = bars.right;
-                    view.setLayoutParams(mlp);
-                }
-                view.setPadding(0, 0, 0, bars.bottom);
-                return WindowInsetsCompat.CONSUMED;
-            });
-            ViewCompat.requestApplyInsets(content);
         }
+
+        ViewCompat.setOnApplyWindowInsetsListener(decor, (v, windowInsets) -> {
+            Insets bars = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()
+            );
+            v.setPadding(bars.left, bars.top, bars.right, 0);
+            if (content != null) {
+                content.setPadding(0, 0, 0, bars.bottom);
+            }
+            return new WindowInsetsCompat.Builder(windowInsets)
+                .setInsets(
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout(),
+                    Insets.of(0, 0, 0, 0)
+                )
+                .build();
+        });
+        ViewCompat.requestApplyInsets(decor);
     }
 }
